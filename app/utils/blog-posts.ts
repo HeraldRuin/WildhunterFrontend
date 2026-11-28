@@ -163,6 +163,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ohotnichii-tury',
     title: 'Охотничьи туры в России',
+    seoTitle: 'Охотничьи туры | wild-hunter.ru',
     date: '19.05.2026 г.',
     image: '/images/blog/ohotnichii-tury.jpg',
     content: ohotnichiiTuryContent,

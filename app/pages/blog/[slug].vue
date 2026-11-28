@@ -70,7 +70,7 @@ function onBodyClick(event: MouseEvent) {
 }
 
 useHead({
-  title: post.title,
+  title: slug.value === 'ohotnichii-tury' ? 'Охотничьи туры' : post.title,
   meta: [
     {
       name: 'description',
