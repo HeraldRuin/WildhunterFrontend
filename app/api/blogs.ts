@@ -117,16 +117,27 @@ function articleTextHasImage(blocks: BlogFlowBlock[]): boolean {
   return blocks.some(block => block.type === 'text' && /<img\b/i.test(block.content))
 }
 
+/** В HTML уже есть свой H1 (лид, split и т.п.) — второй не добавляем. */
+function articleTextHasHeading(blocks: BlogFlowBlock[]): boolean {
+  return blocks.some(block => block.type === 'text' && /<h1\b/i.test(block.content))
+}
+
 function withArticleHeader(
   blocks: BlogFlowBlock[],
   title: string,
   date: string,
   image: string,
 ): BlogFlowBlock[] {
-  const header: BlogFlowBlock[] = [
-    { type: 'title', text: title },
-    { type: 'date', text: date },
-  ]
+  const header: BlogFlowBlock[] = []
+
+  // Title/date из API — только если в теле статьи ещё нет своего H1,
+  // иначе на страницах вроде охоты на лося и охотничьих туров получается дубль.
+  if (!articleTextHasHeading(blocks)) {
+    header.push(
+      { type: 'title', text: title },
+      { type: 'date', text: date },
+    )
+  }
 
   // Картинка карточки — та же ширина и отступы, что у фото внутри статьи
   // (ветка image / hero: на всю колонку, снизу 28px). Если фото уже есть
@@ -140,7 +151,7 @@ function withArticleHeader(
     })
   }
 
-  return [...header, ...blocks]
+  return header.length ? [...header, ...blocks] : blocks
 }
 
 export function mapBlogDetail(blog: BlogDetail): BlogArticle {
