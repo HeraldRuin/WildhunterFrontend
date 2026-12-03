@@ -33,7 +33,6 @@ const items = [
           <h3 class="why-us__card-title">{{ item.title }}</h3>
           <p class="why-us__card-text">{{ item.text }}</p>
         </article>
-        <div class="why-us__placeholder" aria-hidden="true" />
       </div>
     </div>
   </section>
@@ -121,13 +120,9 @@ const items = [
   letter-spacing: -0.05em;
 }
 
-.why-us__placeholder {
-  display: none;
-}
-
 @media (--wh-tablet) {
   .why-us__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .why-us__number {
@@ -141,21 +136,11 @@ const items = [
   .why-us__card {
     min-height: auto;
   }
-
-  .why-us__placeholder {
-    display: block;
-    border-radius: 18px;
-    background: #dddddd;
-  }
 }
 
 @media (--wh-mobile) {
   .why-us__title {
     font-size: 24px;
-  }
-
-  .why-us__grid {
-    grid-template-columns: 1fr;
   }
 
   .why-us__number {
@@ -164,10 +149,6 @@ const items = [
 
   .why-us__card-title {
     font-size: 22px;
-  }
-
-  .why-us__placeholder {
-    display: none;
   }
 }
 </style>
