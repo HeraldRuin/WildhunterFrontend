@@ -162,10 +162,9 @@ onUnmounted(() => {
     </NuxtLink>
 
     <div class="hero-header__right">
-      <LayoutAppSocialLinks
-        variant="header"
-        class="hero-header__socials"
-      />
+      <div class="hero-header__socials">
+        <LayoutAppSocialLinks variant="header" />
+      </div>
 
       <div class="hero-header__actions">
         <CommonAuthUserMenu class="hero-header__user-menu" />
