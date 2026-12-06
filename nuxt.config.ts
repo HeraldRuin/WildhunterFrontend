@@ -35,6 +35,12 @@ export default defineNuxtConfig({
       },
       title: 'WH — Охотничьи базы',
       titleTemplate: '%s | wild-hunter.ru',
+      meta: [
+        {
+          name: 'yandex-verification',
+          content: 'e7ca571ed52bd76c',
+        },
+      ],
       link: [
         {
           rel: 'icon',
