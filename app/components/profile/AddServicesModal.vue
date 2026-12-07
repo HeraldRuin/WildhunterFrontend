@@ -4176,6 +4176,7 @@ function scrollDraftIntoView(draftId: string) {
 
 .add-services-modal__header {
   display: grid;
+  flex-shrink: 0;
   grid-template-columns: minmax(0, 1fr) auto minmax(120px, 1fr);
   align-items: center;
   gap: 16px;
@@ -4846,8 +4847,16 @@ function scrollDraftIntoView(draftId: string) {
     text-align: left;
   }
 
+  .add-services-modal__header--with-lock,
   .add-services-modal__header--with-timer {
     padding-right: 0;
+  }
+
+  .add-services-modal__header--with-lock .add-services-modal__locked {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
   }
 
   .add-services-modal__timer {
@@ -5004,6 +5013,44 @@ function scrollDraftIntoView(draftId: string) {
 
   .add-services-modal__form-actions {
     justify-self: start;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) {
+    display: block;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--hunter {
+    margin-bottom: 10px;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--count,
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--comment {
+    display: inline;
+    width: auto;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--count .add-services-modal__value,
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--comment .add-services-modal__value {
+    display: inline;
+    min-height: 0;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--count .add-services-modal__value {
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__field--comment .add-services-modal__value {
+    overflow-wrap: break-word;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__form-actions {
+    display: flex;
+    width: 100%;
+  }
+
+  .add-services-modal__form-row--spending:not(.add-services-modal__form-row--draft) .add-services-modal__form-actions:has(button) {
+    margin-top: 10px;
   }
 }
 </style>
