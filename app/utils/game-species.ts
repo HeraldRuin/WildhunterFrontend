@@ -117,6 +117,8 @@ export function animalSlugFromBlogSlug(blogSlug: string) {
 
 const PAGE_PATH_BY_SLUG: Record<string, string> = {
   kaban: '/ohota-na-kabana/',
+  kosulya: '/ohota-na-kosulyu/',
+  'kosulya-evropeyskaya': '/ohota-na-kosulyu/',
   los: '/ohota-na-losya/',
   maral: '/ohota-na-marala/',
   olen: '/ohota-na-olenya/',
@@ -124,10 +126,14 @@ const PAGE_PATH_BY_SLUG: Record<string, string> = {
   'olen-pyatnistyy': '/ohota-na-olenya/',
 }
 
-/** Для страницы «олень» учитываем благородного и пятнистого. */
+/** Связанные slug каталога для одной посадочной страницы. */
 export function speciesRelatedSlugs(pageSlug: string) {
   if (pageSlug === 'olen') {
     return ['olen', 'olen-blagorodnyy', 'olen-pyatnistyy']
+  }
+
+  if (pageSlug === 'kosulya') {
+    return ['kosulya', 'kosulya-evropeyskaya']
   }
 
   return [pageSlug]
@@ -142,8 +148,8 @@ export function animalPagePath(title: string) {
 export const fallbackSpeciesTitles = [
   'Лось',
   'Кабан',
-  // 'Косуля',
-  // 'Косуля европейская',
+  'Косуля',
+  'Косуля европейская',
   'Марал',
   'Олень',
   'Олень благородный',

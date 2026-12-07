@@ -57,7 +57,11 @@ const relatedSlugs = speciesRelatedSlugs(slug.value)
 const pageAnimals = (animals.value ?? []).filter(item => relatedSlugs.includes(animalSlug(item.title)))
 const pageAnimal = pageAnimals[0] ?? null
 const pageAnimalIds = new Set(pageAnimals.map(item => item.id))
-const pageTitle = slug.value === 'olen' ? 'Олень' : (pageAnimal?.title ?? '')
+const pageTitle = slug.value === 'olen'
+  ? 'Олень'
+  : slug.value === 'kosulya'
+    ? 'Косуля'
+    : (pageAnimal?.title ?? '')
 
 if (!pageAnimal) {
   throw createError({

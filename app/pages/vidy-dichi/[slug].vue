@@ -11,6 +11,8 @@ const redirects: Record<string, string> = {
   maral: '/ohota-na-marala/',
   kaban: '/ohota-na-kabana/',
   los: '/ohota-na-losya/',
+  kosulya: '/ohota-na-kosulyu/',
+  'kosulya-evropeyskaya': '/ohota-na-kosulyu/',
   olen: '/ohota-na-olenya/',
   'olen-blagorodnyy': '/ohota-na-olenya/',
   'olen-pyatnistyy': '/ohota-na-olenya/',
