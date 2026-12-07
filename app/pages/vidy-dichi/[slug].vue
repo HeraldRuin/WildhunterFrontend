@@ -6,9 +6,15 @@ definePageMeta({
 const route = useRoute()
 const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : String(route.params.slug || '')
 
-// Старый URL: /vidy-dichi/maral/ → /ohota-na-marala/
-if (slug === 'maral') {
-  await navigateTo('/ohota-na-marala/', { redirectCode: 301 })
+// Старые URL /vidy-dichi/:slug/ → актуальные /ohota-na-...
+const redirects: Record<string, string> = {
+  maral: '/ohota-na-marala/',
+  kaban: '/ohota-na-kabana/',
+}
+
+const target = redirects[slug]
+if (target) {
+  await navigateTo(target, { redirectCode: 301 })
 }
 else {
   throw createError({

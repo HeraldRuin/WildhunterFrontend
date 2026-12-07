@@ -2,18 +2,23 @@
 import type { RouteLocationRaw } from 'vue-router'
 import { shouldShowOfferImage } from '~/utils/image'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   title: string
   image: string
   location: string
+  rating?: number
   animalTitle: string
-  methods: string
-  dates: string
   priceLabel: string
   bookTo: RouteLocationRaw | null
-}>()
+}>(), {
+  rating: 0,
+})
 
 const showImage = computed(() => shouldShowOfferImage(props.image))
+const hasAnimal = computed(() => Boolean(props.animalTitle.trim()))
+const ratingLabel = computed(() => (
+  props.rating > 0 ? props.rating.toFixed(1).replace('.', ',') : ''
+))
 </script>
 
 <template>
@@ -30,33 +35,53 @@ const showImage = computed(() => shouldShowOfferImage(props.image))
       >
         Фото отсутствует
       </div>
+      <div
+        v-if="location || rating > 0"
+        class="species-card__rating"
+      >
+        <div
+          v-if="rating > 0"
+          class="species-card__score-row"
+        >
+          <span class="species-card__star">★</span>
+          <span class="species-card__score">{{ ratingLabel }}</span>
+        </div>
+        <p
+          v-if="location"
+          class="species-card__location-badge"
+        >
+          {{ location }}
+        </p>
+      </div>
     </div>
 
     <div class="species-card__body">
-      <h3 class="species-card__title">{{ title }}</h3>
-      <p
-        v-if="location"
-        class="species-card__location"
-      >
-        {{ location }}
-      </p>
+      <div class="species-card__row">
+        <h3 class="species-card__title">{{ title }}</h3>
+        <p
+          v-if="priceLabel"
+          class="species-card__price"
+        >
+          {{ priceLabel }}
+        </p>
+      </div>
 
-      <dl class="species-card__facts">
-        <div>
-          <dt>Дичь</dt>
-          <dd>{{ animalTitle }}</dd>
-        </div>
-        <div>
-          <dt>Виды охоты</dt>
-          <dd>{{ methods || 'уточняйте в хозяйстве' }}</dd>
-        </div>
-        <div>
-          <dt>Даты сезона</dt>
-          <dd>{{ dates }}</dd>
-        </div>
-      </dl>
-
-      <p class="species-card__price">{{ priceLabel }}</p>
+      <div class="species-card__animals">
+        <template v-if="hasAnimal">
+          <span class="species-card__animals-label">Животные для охоты:</span>
+          <ul class="species-card__animals-list">
+            <li class="species-card__animal-item">
+              {{ animalTitle }}
+            </li>
+          </ul>
+        </template>
+        <span
+          v-else
+          class="species-card__animals-empty"
+        >
+          Сейчас охота недоступна
+        </span>
+      </div>
 
       <div class="species-card__actions">
         <NuxtLink
@@ -88,6 +113,8 @@ const showImage = computed(() => shouldShowOfferImage(props.image))
 }
 
 .species-card__media {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 288 / 210;
   background: var(--wh-gray-100);
 }
@@ -109,6 +136,56 @@ const showImage = computed(() => shouldShowOfferImage(props.image))
   text-align: center;
 }
 
+.species-card__rating {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.species-card__score-row {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.species-card__star {
+  color: #f2c100;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+.species-card__score {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+.species-card__location-badge {
+  margin: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-align: right;
+  color: rgb(255 255 255 / 90%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
 .species-card__body {
   display: flex;
   flex-direction: column;
@@ -116,57 +193,86 @@ const showImage = computed(() => shouldShowOfferImage(props.image))
   padding: 16px 16px 18px;
 }
 
+.species-card__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .species-card__title {
   margin: 0;
   font-family: "Inter", sans-serif;
-  font-size: 18px;
-  font-weight: 650;
-  line-height: 1.3;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: -0.05em;
   color: var(--wh-black-text);
-}
-
-.species-card__location {
-  margin: -6px 0 0;
-  color: var(--wh-gray-600);
-  font-family: "Inter", sans-serif;
-  font-size: 14px;
-}
-
-.species-card__facts {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-}
-
-.species-card__facts div {
-  display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
-  gap: 8px;
-}
-
-.species-card__facts dt {
-  margin: 0;
-  color: var(--wh-gray-500);
-  font-family: "Inter", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.species-card__facts dd {
-  margin: 0;
-  color: var(--wh-black-text);
-  font-family: "Inter", sans-serif;
-  font-size: 14px;
-  line-height: 1.4;
 }
 
 .species-card__price {
   margin: 0;
+  flex-shrink: 0;
   font-family: "Inter", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: -0.05em;
   color: var(--wh-black-text);
+  white-space: nowrap;
+}
+
+.species-card__animals {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.species-card__animals-label {
+  flex-shrink: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: -0.05em;
+  color: var(--wh-orange-500);
+  white-space: nowrap;
+}
+
+.species-card__animals-list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.species-card__animal-item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--wh-gray-200);
+  border-radius: 8px;
+  background: var(--wh-white);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--wh-black-text);
+  white-space: nowrap;
+}
+
+.species-card__animals-empty {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: -0.05em;
+  color: #e53935;
 }
 
 .species-card__actions {

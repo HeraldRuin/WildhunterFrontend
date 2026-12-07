@@ -385,35 +385,17 @@ function bookTo(item: OfferItem): RouteLocationRaw | null {
   }
 }
 
-function methodsLabel(item: OfferItem) {
-  return (item.hunting_methods ?? [])
-    .map(method => method.title.trim())
-    .filter(Boolean)
-    .join(', ')
-}
-
-function datesLabel(item: OfferItem) {
-  const extra = extras.value?.[String(item.id)]
-
-  if (extrasPending.value && !extra) {
-    return 'уточняем даты сезона'
-  }
-
-  return extra?.dates || 'даты сезона уточняйте в хозяйстве'
+function animalTitleForOffer(item: OfferItem) {
+  const hasAnimal = item.animals?.some(animal => animal.id === pageAnimal.id)
+  return hasAnimal ? pageAnimal.title : ''
 }
 
 function priceLabel(item: OfferItem) {
-  const huntPrice = extras.value?.[String(item.id)]?.priceFrom
-
-  if (huntPrice) {
-    return `от ${formatHotelPrice(huntPrice)} ₽`
-  }
-
   if (item.price > 0) {
-    return `проживание от ${formatHotelPrice(item.price)} ₽/сутки`
+    return `${formatHotelPrice(item.price)} ₽/сутки`
   }
 
-  return 'цену уточняйте в хозяйстве'
+  return ''
 }
 
 const mapMarkers = computed<BasesMapMarker[]>(() => (
@@ -631,7 +613,7 @@ async function handleSearch(payload: Record<string, string>) {
             Фильтры
           </button>
           <p class="species-page__count">
-            Найдено хозяйств: {{ isResultsLoading ? '' : filteredOffers.length }}
+            Найдено охотхозяйств: {{ isResultsLoading ? '' : filteredOffers.length }}
           </p>
         </div>
 
@@ -677,9 +659,8 @@ async function handleSearch(payload: Record<string, string>) {
                 :title="item.title"
                 :image="item.image"
                 :location="item.location"
-                :animal-title="pageAnimal.title"
-                :methods="methodsLabel(item)"
-                :dates="datesLabel(item)"
+                :rating="item.rating"
+                :animal-title="animalTitleForOffer(item)"
                 :price-label="priceLabel(item)"
                 :book-to="bookTo(item)"
               />
