@@ -95,7 +95,7 @@ const items = [
   font-weight: 400;
   line-height: 110%;
   letter-spacing: -0.05em;
-  opacity: 0.5;
+  opacity: 0.72;
 }
 
 .why-us__card-title {
