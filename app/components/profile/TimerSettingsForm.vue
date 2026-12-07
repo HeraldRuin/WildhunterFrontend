@@ -187,14 +187,14 @@ onMounted(() => {
   >
     <h2 class="timer-settings__section-title">{{ sectionTitle }}</h2>
 
-    <p
-      v-if="loadError"
-      class="timer-settings__status timer-settings__status--error timer-settings__load-error"
-    >
-      {{ loadError }}
-    </p>
+    <form class="timer-settings__form" @submit.prevent="onSubmit">
+      <p
+        v-if="loadError"
+        class="timer-settings__status timer-settings__status--error timer-settings__load-error"
+      >
+        {{ loadError }}
+      </p>
 
-    <form v-else class="timer-settings__form" @submit.prevent="onSubmit">
       <CommonFormField
         :id="`timer-hours-${type}`"
         label="Размер таймера (часы) *"
@@ -288,7 +288,7 @@ onMounted(() => {
 }
 
 .timer-settings__load-error {
-  margin: 0 20px 20px;
+  margin: 0 0 12px;
 }
 
 .timer-settings__save {
