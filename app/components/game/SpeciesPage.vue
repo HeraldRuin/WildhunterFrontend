@@ -566,13 +566,13 @@ async function handleSearch(payload: Record<string, string>) {
       }
     }
 
-    // Пока доступен только марал — не уводим на страницы других видов дичи.
+    // Пока доступен только марал — не уводим на страницы других видов.
     // const nextAnimalId = payload.animal
     // if (nextAnimalId && nextAnimalId !== String(pageAnimal.id)) {
     //   const target = (animals.value ?? []).find(item => String(item.id) === nextAnimalId)
     //   if (target) {
     //     await navigateTo({
-    //       path: `/vidy-dichi/${animalSlug(target.title)}/`,
+    //       path: animalPagePath(target.title),
     //       query,
     //     })
     //     return

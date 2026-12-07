@@ -1,17 +1,16 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'home',
-  key: route => route.path,
 })
 
 const route = useRoute()
-const slug = computed(() => {
-  const value = route.params.slug
-  return Array.isArray(value) ? value[0] : String(value || '')
-})
+const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : String(route.params.slug || '')
 
-// Пока открыт только марал; остальные виды дичи отключены.
-if (slug.value !== 'maral') {
+// Старый URL: /vidy-dichi/maral/ → /ohota-na-marala/
+if (slug === 'maral') {
+  await navigateTo('/ohota-na-marala/', { redirectCode: 301 })
+}
+else {
   throw createError({
     statusCode: 404,
     statusMessage: 'Страница не найдена',
@@ -19,7 +18,3 @@ if (slug.value !== 'maral') {
   })
 }
 </script>
-
-<template>
-  <GameSpeciesPage :animal-slug="slug" />
-</template>

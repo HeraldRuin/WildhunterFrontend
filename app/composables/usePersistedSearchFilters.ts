@@ -71,7 +71,7 @@ export function shouldPreserveSearchFilters(path: string): boolean {
     return true
   }
 
-  if (path.startsWith('/vidy-dichi/')) {
+  if (path.startsWith('/vidy-dichi/') || path.startsWith('/ohota-na-')) {
     return true
   }
 

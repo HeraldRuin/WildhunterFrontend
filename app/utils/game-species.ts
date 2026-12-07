@@ -110,8 +110,13 @@ export function animalSlugFromBlogSlug(blogSlug: string) {
   return animal || null
 }
 
+const PAGE_PATH_BY_SLUG: Record<string, string> = {
+  maral: '/ohota-na-marala/',
+}
+
 export function animalPagePath(title: string) {
-  return `/vidy-dichi/${animalSlug(title)}/`
+  const slug = animalSlug(title)
+  return PAGE_PATH_BY_SLUG[slug] ?? `/ohota-na-${slug}/`
 }
 
 /** Если каталог животных ещё не пришёл с сервера. Пока только марал. */
