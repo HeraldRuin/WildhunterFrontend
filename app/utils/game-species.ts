@@ -117,6 +117,7 @@ export function animalSlugFromBlogSlug(blogSlug: string) {
 
 const PAGE_PATH_BY_SLUG: Record<string, string> = {
   kaban: '/ohota-na-kabana/',
+  los: '/ohota-na-losya/',
   maral: '/ohota-na-marala/',
   olen: '/ohota-na-olenya/',
   'olen-blagorodnyy': '/ohota-na-olenya/',
@@ -139,7 +140,7 @@ export function animalPagePath(title: string) {
 
 /** Если каталог животных ещё не пришёл с сервера. */
 export const fallbackSpeciesTitles = [
-  // 'Лось',
+  'Лось',
   'Кабан',
   // 'Косуля',
   // 'Косуля европейская',
