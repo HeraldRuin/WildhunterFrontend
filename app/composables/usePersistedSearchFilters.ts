@@ -3,6 +3,7 @@ import { DEFAULT_SEARCH_FILTERS } from '~/utils/search'
 
 const BASES_FILTERS_KEY = 'bases-search-filters'
 const LOCATION_FILTERS_PREFIX = 'location-search-filters-'
+const SPECIES_FILTERS_PREFIX = 'species-search-filters-'
 const registeredFilterKeys = new Set<string>()
 let suppressPersist = false
 
@@ -70,6 +71,10 @@ export function shouldPreserveSearchFilters(path: string): boolean {
     return true
   }
 
+  if (path.startsWith('/vidy-dichi/')) {
+    return true
+  }
+
   if (
     path === '/bases'
     || path === '/bases/'
@@ -93,7 +98,11 @@ function collectStorageKeysToClear(): string[] {
 
   for (let index = 0; index < sessionStorage.length; index += 1) {
     const key = sessionStorage.key(index)
-    if (key === BASES_FILTERS_KEY || key?.startsWith(LOCATION_FILTERS_PREFIX)) {
+    if (
+      key === BASES_FILTERS_KEY
+      || key?.startsWith(LOCATION_FILTERS_PREFIX)
+      || key?.startsWith(SPECIES_FILTERS_PREFIX)
+    ) {
       keys.add(key)
     }
   }

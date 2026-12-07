@@ -16,20 +16,33 @@ const FALLBACK_ITEMS: BasesGalleryItem[] = [
   { src: '/images/blog/chto-vzyat-na-okhotu.jpg', alt: 'Снаряжение охотника' },
 ]
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   items?: BasesGalleryItem[]
-}>()
+  title?: string
+  /** Показывать переданные кадры, даже если их меньше четырёх */
+  preferItems?: boolean
+}>(), {
+  title: 'Фотогалерея',
+  preferItems: false,
+})
 
 const photos = computed(() => {
   const incoming = (props.items ?? []).filter(item => item.src)
+  if (props.preferItems) {
+    return incoming.slice(0, 8)
+  }
   return incoming.length >= 4 ? incoming.slice(0, 8) : FALLBACK_ITEMS
 })
 </script>
 
 <template>
-  <section class="bases-gallery" aria-label="Фотогалерея">
+  <section
+    v-if="photos.length"
+    class="bases-gallery"
+    :aria-label="title"
+  >
     <div class="container bases-gallery__inner">
-      <h2 class="bases-gallery__title">Фотогалерея</h2>
+      <h2 class="bases-gallery__title">{{ title }}</h2>
       <div class="bases-gallery__grid">
         <component
           :is="item.href ? 'NuxtLink' : 'div'"

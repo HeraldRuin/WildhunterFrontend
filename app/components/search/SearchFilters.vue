@@ -12,6 +12,8 @@ const props = withDefaults(defineProps<{
   floatingReset?: boolean
   /** Скрыть фильтр «Регион охоты (область)» — для страниц конкретной области */
   hideRegionFilter?: boolean
+  /** Скрыть фильтр «Дичь» — страница уже про один вид */
+  hideAnimalFilter?: boolean
   priceBoundMin?: number
   priceBoundMax?: number
   ratingCounts?: Record<string, number>
@@ -19,6 +21,7 @@ const props = withDefaults(defineProps<{
   mobileOpen: false,
   floatingReset: false,
   hideRegionFilter: false,
+  hideAnimalFilter: false,
   priceBoundMin: 0,
   priceBoundMax: 15000,
   ratingCounts: () => ({}),
@@ -151,7 +154,7 @@ const hasActiveFilters = computed(() => {
     || localFilters.value.ratings.length > 0
     || localFilters.value.amenities.length > 0
     || (!props.hideRegionFilter && localFilters.value.regions.length > 0)
-    || localFilters.value.animals.length > 0
+    || (!props.hideAnimalFilter && localFilters.value.animals.length > 0)
     || localFilters.value.huntingMethods.length > 0
     || localFilters.value.hasMeals !== ''
     || localFilters.value.sort !== DEFAULT_SEARCH_FILTERS.sort
@@ -455,6 +458,7 @@ watch(
         </SearchFiltersFilterSection>
 
         <SearchFiltersFilterSection
+          v-if="!hideAnimalFilter"
           class="search-filters__group"
           title="Дичь"
           default-open

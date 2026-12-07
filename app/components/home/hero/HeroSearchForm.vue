@@ -3,12 +3,14 @@ import type { SearchAnimal, SearchLocation } from '~/types/api'
 import { formatDisplayDate, parseDisplayDate, startOfDay } from '~/utils/date'
 import { pluralizeRu } from '~/utils/pluralize'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   layout?: 'inline' | 'split'
   loading?: boolean
+  presetAnimalId?: string
 }>(), {
   layout: 'inline',
   loading: false,
+  presetAnimalId: '',
 })
 
 const emit = defineEmits<{
@@ -66,7 +68,7 @@ function adultsFromQuery() {
 }
 
 const location = ref(hasSearchQuery() ? queryString('location') : '')
-const animal = ref(hasSearchQuery() ? queryString('animal') : '')
+const animal = ref((hasSearchQuery() ? queryString('animal') : '') || props.presetAnimalId)
 const checkIn = ref<Date | null>(
   hasSearchQuery() ? parseDisplayDate(queryString('checkIn')) : null,
 )
@@ -81,11 +83,20 @@ function hydrateFromRoute() {
   }
 
   location.value = queryString('location')
-  animal.value = queryString('animal')
+  animal.value = queryString('animal') || props.presetAnimalId
   checkIn.value = parseDisplayDate(queryString('checkIn'))
   checkOut.value = parseDisplayDate(queryString('checkOut'))
   adultsCount.value = adultsFromQuery()
 }
+
+watch(
+  () => props.presetAnimalId,
+  (id) => {
+    if (!queryString('animal') && id) {
+      animal.value = id
+    }
+  },
+)
 
 watch(
   () => [

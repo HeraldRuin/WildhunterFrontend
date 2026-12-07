@@ -1,16 +1,22 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
   title?: string
+  titleTag?: 'p' | 'h1'
   hideSearch?: boolean
   backgroundImage?: string
   backgroundAlt?: string
   loading?: boolean
+  scrim?: boolean
+  presetAnimalId?: string
 }>(), {
   title: undefined,
+  titleTag: 'p',
   hideSearch: false,
   backgroundImage: undefined,
   backgroundAlt: '',
   loading: false,
+  scrim: false,
+  presetAnimalId: '',
 })
 
 const emit = defineEmits<{
@@ -33,10 +39,15 @@ const emit = defineEmits<{
       :src="backgroundImage"
       :alt="backgroundAlt"
     >
+    <div
+      v-if="scrim"
+      class="search-top__scrim"
+    />
     <div class="search-top__inner">
       <HomeHeroHeader />
 
-      <p
+      <component
+        :is="titleTag"
         v-if="title || !hideSearch"
         class="search-top__tagline"
       >
@@ -47,12 +58,20 @@ const emit = defineEmits<{
           Онлайн-платформа<br class="search-top__tagline-br">
           <span class="search-top__tagline-rest">для настоящих<br class="search-top__tagline-br--mobile"> охотников</span>
         </template>
-      </p>
+      </component>
+
+      <div
+        v-if="$slots.actions"
+        class="search-top__actions"
+      >
+        <slot name="actions" />
+      </div>
 
       <HomeHeroSearchForm
         v-if="!hideSearch"
         layout="split"
         :loading="loading"
+        :preset-animal-id="presetAnimalId"
         @search="emit('search', $event)"
       />
     </div>
@@ -84,6 +103,20 @@ const emit = defineEmits<{
   object-fit: cover;
   object-position: center 52%;
   z-index: 0;
+}
+
+.search-top__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgb(17 24 39 / 42%) 0%, rgb(17 24 39 / 55%) 100%);
+}
+
+.search-top__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .search-top__inner {

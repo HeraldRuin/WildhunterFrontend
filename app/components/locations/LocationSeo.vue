@@ -1,18 +1,26 @@
 <script setup lang="ts">
 import type { LocationSeoContent } from '~/content/location-seo/types'
 
-defineProps<{
+withDefaults(defineProps<{
   content: LocationSeoContent
-}>()
+  introTitleTag?: 'h1' | 'h2'
+  hideFaq?: boolean
+}>(), {
+  introTitleTag: 'h1',
+  hideFaq: false,
+})
 </script>
 
 <template>
   <div class="location-seo">
     <section class="location-seo__intro">
       <div class="container location-seo__intro-inner">
-        <h1 class="location-seo__title">
+        <component
+          :is="introTitleTag"
+          class="location-seo__title"
+        >
           {{ content.introTitle }}
-        </h1>
+        </component>
         <div class="location-seo__intro-copy">
           <p
             v-for="paragraph in content.introParagraphs"
@@ -166,7 +174,10 @@ defineProps<{
       </div>
     </section>
 
-    <BasesFaqBlock :items="content.faq" />
+    <BasesFaqBlock
+      v-if="!hideFaq"
+      :items="content.faq"
+    />
   </div>
 </template>
 
