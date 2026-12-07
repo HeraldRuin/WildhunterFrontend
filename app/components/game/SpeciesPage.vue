@@ -10,6 +10,7 @@ import {
   animalFallbackImage,
   animalHuntHeading,
   animalSlug,
+  speciesRelatedSlugs,
 } from '~/utils/game-species'
 import {
   DEFAULT_MAP_CENTER,
@@ -52,7 +53,11 @@ const { data: animals } = await useAsyncData(
   { default: () => [] as SearchAnimal[] },
 )
 
-const pageAnimal = (animals.value ?? []).find(item => animalSlug(item.title) === slug.value) ?? null
+const relatedSlugs = speciesRelatedSlugs(slug.value)
+const pageAnimals = (animals.value ?? []).filter(item => relatedSlugs.includes(animalSlug(item.title)))
+const pageAnimal = pageAnimals[0] ?? null
+const pageAnimalIds = new Set(pageAnimals.map(item => item.id))
+const pageTitle = slug.value === 'olen' ? 'Олень' : (pageAnimal?.title ?? '')
 
 if (!pageAnimal) {
   throw createError({
@@ -62,9 +67,9 @@ if (!pageAnimal) {
   })
 }
 
-const heading = animalHuntHeading(pageAnimal.title)
-const accusative = animalAccusative(pageAnimal.title)
-const heroImage = pageAnimal.image_url?.trim() || animalFallbackImage(pageAnimal.title)
+const heading = animalHuntHeading(pageTitle)
+const accusative = animalAccusative(pageTitle)
+const heroImage = pageAnimal.image_url?.trim() || animalFallbackImage(pageTitle)
 const speciesSeo = speciesSeoBySlug[slug.value] ?? null
 
 useHead(() => {
@@ -146,7 +151,7 @@ const { data: offers, pending: offersPending } = await useAsyncData(
 )
 
 const speciesOffers = computed(() => (
-  (offers.value ?? []).filter(item => item.animals?.some(animal => animal.id === pageAnimal.id))
+  (offers.value ?? []).filter(item => item.animals?.some(animal => pageAnimalIds.has(animal.id)))
 ))
 
 const speciesOfferKey = computed(() => speciesOffers.value.map(item => item.id).join(','))
@@ -187,7 +192,7 @@ const { data: extras, pending: extrasPending } = await useAsyncData(
               hotelSlug: offer.slug,
             })
           : null
-        const animal = detail?.animals.find(item => item.id === pageAnimal.id)
+        const animal = detail?.animals.find(item => pageAnimalIds.has(item.id))
         const prices = (animal?.periods ?? [])
           .map(period => period.price)
           .filter(price => price > 0)
@@ -386,8 +391,8 @@ function bookTo(item: OfferItem): RouteLocationRaw | null {
 }
 
 function animalTitleForOffer(item: OfferItem) {
-  const hasAnimal = item.animals?.some(animal => animal.id === pageAnimal.id)
-  return hasAnimal ? pageAnimal.title : ''
+  const match = item.animals?.find(animal => pageAnimalIds.has(animal.id))
+  return match?.title?.trim() || ''
 }
 
 function priceLabel(item: OfferItem) {
@@ -717,7 +722,7 @@ async function handleSearch(payload: Record<string, string>) {
       <template v-else>
         <GameSpeciesAbout
           :accusative="accusative"
-          :biology="animalBiology(pageAnimal.title)"
+          :biology="animalBiology(pageTitle)"
           :methods="knownMethods"
           :dates="knownDates"
         />

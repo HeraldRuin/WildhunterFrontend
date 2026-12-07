@@ -10,6 +10,9 @@ const slug = Array.isArray(route.params.slug) ? route.params.slug[0] : String(ro
 const redirects: Record<string, string> = {
   maral: '/ohota-na-marala/',
   kaban: '/ohota-na-kabana/',
+  olen: '/ohota-na-olenya/',
+  'olen-blagorodnyy': '/ohota-na-olenya/',
+  'olen-pyatnistyy': '/ohota-na-olenya/',
 }
 
 const target = redirects[slug]

@@ -42,6 +42,7 @@ const ACCUSATIVE_BY_SLUG: Record<string, string> = {
   zayats: 'зайца',
   lisitsa: 'лисицу',
   maral: 'марала',
+  olen: 'оленя',
   'olen-blagorodnyy': 'благородного оленя',
   'olen-pyatnistyy': 'пятнистого оленя',
   utka: 'утку',
@@ -55,6 +56,7 @@ const BIOLOGY_BY_SLUG: Record<string, string> = {
   zayats: 'Заяц — объект ружейной охоты в полях, перелесках и по снегу. Добывают его с подхода, загоном и с гончими. Трофеем служит сама добыча, а сезон зависит от региона.',
   lisitsa: 'Лисица — хищник, которого добывают с гончими, с подхода и у нор. Охота требует знания угодий и осторожного подхода: зверь осторожен и хорошо пользуется слухом.',
   maral: 'Марал — крупный олень горной тайги. Главный трофей — рога. Охота идёт в горах, с подхода и в период рева, и требует хорошей физической подготовки.',
+  olen: 'Олень — трофейное копытное лесных и вольерных угодий. Чаще добывают благородного и пятнистого оленя; главный трофей — рога. Охота идёт с подхода, с вышки, загоном и в сезон рева.',
   'olen-blagorodnyy': 'Благородный олень ценится за рога. Охота проходит в лесных угодьях с подхода, загоном и на реву, когда самец отзывается на голос.',
   'olen-pyatnistyy': 'Пятнистый олень обитает в лесных и вольерных угодьях. Трофеем служат рога. Охота возможна с подхода, с вышки и загоном — по правилам конкретного хозяйства.',
   utka: 'Утка — водоплавающая дичь пролёта и гнездовых угодий. Охота идёт из скрадка, с манными и на перелётах. Сроки весеннего и осеннего сезона задаёт регион.',
@@ -65,6 +67,9 @@ const FALLBACK_IMAGE_BY_SLUG: Record<string, string> = {
   kosulya: '/images/blog/okhota-na-kosulyu.jpg',
   'kosulya-evropeyskaya': '/images/blog/okhota-na-kosulyu.jpg',
   kaban: '/images/blog/okhota-na-kabana.webp',
+  olen: '/images/blog/okhota-na-olenya.jpg',
+  'olen-blagorodnyy': '/images/blog/okhota-na-olenya.jpg',
+  'olen-pyatnistyy': '/images/blog/okhota-na-olenya.jpg',
 }
 
 export function animalSlug(title: string) {
@@ -113,6 +118,18 @@ export function animalSlugFromBlogSlug(blogSlug: string) {
 const PAGE_PATH_BY_SLUG: Record<string, string> = {
   kaban: '/ohota-na-kabana/',
   maral: '/ohota-na-marala/',
+  olen: '/ohota-na-olenya/',
+  'olen-blagorodnyy': '/ohota-na-olenya/',
+  'olen-pyatnistyy': '/ohota-na-olenya/',
+}
+
+/** Для страницы «олень» учитываем благородного и пятнистого. */
+export function speciesRelatedSlugs(pageSlug: string) {
+  if (pageSlug === 'olen') {
+    return ['olen', 'olen-blagorodnyy', 'olen-pyatnistyy']
+  }
+
+  return [pageSlug]
 }
 
 export function animalPagePath(title: string) {
@@ -120,15 +137,16 @@ export function animalPagePath(title: string) {
   return PAGE_PATH_BY_SLUG[slug] ?? `/ohota-na-${slug}/`
 }
 
-/** Если каталог животных ещё не пришёл с сервера. Пока марал и кабан. */
+/** Если каталог животных ещё не пришёл с сервера. */
 export const fallbackSpeciesTitles = [
   // 'Лось',
   'Кабан',
   // 'Косуля',
   // 'Косуля европейская',
   'Марал',
-  // 'Олень благородный',
-  // 'Олень пятнистый',
+  'Олень',
+  'Олень благородный',
+  'Олень пятнистый',
   // 'Заяц',
   // 'Лисица',
   // 'Утка',
