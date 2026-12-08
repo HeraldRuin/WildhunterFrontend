@@ -45,6 +45,9 @@ const ACCUSATIVE_BY_SLUG: Record<string, string> = {
   olen: 'оленя',
   'olen-blagorodnyy': 'благородного оленя',
   'olen-pyatnistyy': 'пятнистого оленя',
+  tur: 'тура',
+  'kavkazskiy-tur': 'кавказского тура',
+  'dagestanskiy-tur': 'дагестанского тура',
   utka: 'утку',
 }
 
@@ -59,6 +62,9 @@ const BIOLOGY_BY_SLUG: Record<string, string> = {
   olen: 'Олень — трофейное копытное лесных и вольерных угодий. Чаще добывают благородного и пятнистого оленя; главный трофей — рога. Охота идёт с подхода, с вышки, загоном и в сезон рева.',
   'olen-blagorodnyy': 'Благородный олень ценится за рога. Охота проходит в лесных угодьях с подхода, загоном и на реву, когда самец отзывается на голос.',
   'olen-pyatnistyy': 'Пятнистый олень обитает в лесных и вольерных угодьях. Трофеем служат рога. Охота возможна с подхода, с вышки и загоном — по правилам конкретного хозяйства.',
+  tur: 'Кавказский тур — горный козёл высокогорий Северного Кавказа. Трофеем считают рога: длину, толщину и форму. Охота идёт с подхода в экспедиционном формате и требует хорошей физической подготовки.',
+  'kavkazskiy-tur': 'Кавказский тур — горный козёл высокогорий Северного Кавказа. Трофеем считают рога: длину, толщину и форму. Охота идёт с подхода в экспедиционном формате и требует хорошей физической подготовки.',
+  'dagestanskiy-tur': 'Дагестанский тур ценится крупными рогами. Охота проходит в высокогорье с подхода и требует серьёзной физической подготовки и горного снаряжения.',
   utka: 'Утка — водоплавающая дичь пролёта и гнездовых угодий. Охота идёт из скрадка, с манными и на перелётах. Сроки весеннего и осеннего сезона задаёт регион.',
 }
 
@@ -70,6 +76,9 @@ const FALLBACK_IMAGE_BY_SLUG: Record<string, string> = {
   olen: '/images/blog/okhota-na-olenya.jpg',
   'olen-blagorodnyy': '/images/blog/okhota-na-olenya.jpg',
   'olen-pyatnistyy': '/images/blog/okhota-na-olenya.jpg',
+  tur: '/images/blog/okhota-na-tura.jpg',
+  'kavkazskiy-tur': '/images/blog/okhota-na-tura.jpg',
+  'dagestanskiy-tur': '/images/blog/okhota-na-tura.jpg',
 }
 
 export function animalSlug(title: string) {
@@ -124,6 +133,9 @@ const PAGE_PATH_BY_SLUG: Record<string, string> = {
   olen: '/ohota-na-olenya/',
   'olen-blagorodnyy': '/ohota-na-olenya/',
   'olen-pyatnistyy': '/ohota-na-olenya/',
+  tur: '/ohota-na-tura/',
+  'kavkazskiy-tur': '/ohota-na-tura/',
+  'dagestanskiy-tur': '/ohota-na-tura/',
 }
 
 /** Связанные slug каталога для одной посадочной страницы. */
@@ -134,6 +146,10 @@ export function speciesRelatedSlugs(pageSlug: string) {
 
   if (pageSlug === 'kosulya') {
     return ['kosulya', 'kosulya-evropeyskaya']
+  }
+
+  if (pageSlug === 'tur') {
+    return ['tur', 'kavkazskiy-tur', 'dagestanskiy-tur']
   }
 
   return [pageSlug]
@@ -154,6 +170,7 @@ export const fallbackSpeciesTitles = [
   'Олень',
   'Олень благородный',
   'Олень пятнистый',
+  'Тур',
   // 'Заяц',
   // 'Лисица',
   // 'Утка',

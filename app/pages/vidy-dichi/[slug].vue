@@ -16,6 +16,9 @@ const redirects: Record<string, string> = {
   olen: '/ohota-na-olenya/',
   'olen-blagorodnyy': '/ohota-na-olenya/',
   'olen-pyatnistyy': '/ohota-na-olenya/',
+  tur: '/ohota-na-tura/',
+  'kavkazskiy-tur': '/ohota-na-tura/',
+  'dagestanskiy-tur': '/ohota-na-tura/',
 }
 
 const target = redirects[slug]

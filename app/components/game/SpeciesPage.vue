@@ -57,13 +57,17 @@ const relatedSlugs = speciesRelatedSlugs(slug.value)
 const pageAnimals = (animals.value ?? []).filter(item => relatedSlugs.includes(animalSlug(item.title)))
 const pageAnimal = pageAnimals[0] ?? null
 const pageAnimalIds = new Set(pageAnimals.map(item => item.id))
+const speciesSeo = speciesSeoBySlug[slug.value] ?? null
 const pageTitle = slug.value === 'olen'
   ? 'Олень'
   : slug.value === 'kosulya'
     ? 'Косуля'
-    : (pageAnimal?.title ?? '')
+    : slug.value === 'tur'
+      ? 'Тур'
+      : (pageAnimal?.title ?? '')
 
-if (!pageAnimal) {
+// SEO-страница вида может открываться даже если животного ещё нет в каталоге API.
+if (!pageAnimal && !speciesSeo) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Страница не найдена',
@@ -71,10 +75,10 @@ if (!pageAnimal) {
   })
 }
 
-const heading = animalHuntHeading(pageTitle)
-const accusative = animalAccusative(pageTitle)
-const heroImage = pageAnimal.image_url?.trim() || animalFallbackImage(pageTitle)
-const speciesSeo = speciesSeoBySlug[slug.value] ?? null
+const heading = animalHuntHeading(pageTitle || 'дичь')
+const accusative = animalAccusative(pageTitle || 'дичь')
+const heroImage = pageAnimal?.image_url?.trim() || animalFallbackImage(pageTitle || slug.value)
+const presetAnimalId = pageAnimal ? String(pageAnimal.id) : ''
 
 useHead(() => {
   if (speciesSeo) {
@@ -228,6 +232,10 @@ const { data: amenityHotelIds, pending: amenityPending } = useAsyncData(
   async () => {
     if (!filters.value.amenities.length) {
       return null as number[] | null
+    }
+
+    if (!pageAnimal) {
+      return [] as number[]
     }
 
     const bounds = priceBounds.value ?? DEFAULT_PRICE_BOUNDS
@@ -587,7 +595,7 @@ async function handleSearch(payload: Record<string, string>) {
       title-tag="h1"
       :background-image="heroImage"
       :background-alt="heading"
-      :preset-animal-id="String(pageAnimal.id)"
+      :preset-animal-id="presetAnimalId"
       scrim
       :loading="isSearching"
       @search="handleSearch"

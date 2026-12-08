@@ -4,6 +4,7 @@ import { kosulyaSpeciesSeo } from './kosulya'
 import { losSpeciesSeo } from './los'
 import { maralSpeciesSeo } from './maral'
 import { olenSpeciesSeo } from './olen'
+import { turSpeciesSeo } from './tur'
 
 export const speciesSeoBySlug: Record<string, LocationSeoContent> = {
   kaban: kabanSpeciesSeo,
@@ -11,4 +12,5 @@ export const speciesSeoBySlug: Record<string, LocationSeoContent> = {
   los: losSpeciesSeo,
   maral: maralSpeciesSeo,
   olen: olenSpeciesSeo,
+  tur: turSpeciesSeo,
 }
