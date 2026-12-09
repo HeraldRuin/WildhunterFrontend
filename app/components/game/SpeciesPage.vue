@@ -108,6 +108,7 @@ useHead(() => {
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: 'Главная', to: '/' },
+  { label: 'Виды дичи', to: '/vidy-dichi/' },
   { label: heading },
 ]
 
