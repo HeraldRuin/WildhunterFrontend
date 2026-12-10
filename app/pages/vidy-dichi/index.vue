@@ -68,6 +68,22 @@ const speciesList: SpeciesCard[] = [
 ]
 
 const isSearching = ref(false)
+const isNavigating = ref(false)
+
+async function openSpecies(item: SpeciesCard) {
+  if (isNavigating.value) {
+    return
+  }
+
+  isNavigating.value = true
+
+  try {
+    await navigateTo(item.to)
+  }
+  catch {
+    isNavigating.value = false
+  }
+}
 
 async function handleSearch(payload: Record<string, string>) {
   if (isSearching.value) {
@@ -130,6 +146,7 @@ async function handleSearch(payload: Record<string, string>) {
               <NuxtLink
                 class="species-card__button"
                 :to="item.to"
+                @click.prevent="openSpecies(item)"
               >
                 Подробнее
               </NuxtLink>
@@ -140,6 +157,21 @@ async function handleSearch(payload: Record<string, string>) {
     </div>
 
     <LayoutAppFooter />
+
+    <Teleport to="body">
+      <div
+        v-if="isNavigating"
+        class="species-page__loading-overlay"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <CommonSpinner
+          variant="ring"
+          size="lg"
+          label="Загрузка"
+        />
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -286,6 +318,16 @@ async function handleSearch(payload: Record<string, string>) {
 .species-card__button:hover {
   background: var(--wh-orange-600);
   transform: var(--wh-button-hover-lift);
+}
+
+.species-page__loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
 }
 
 @media (--wh-tablet) {
